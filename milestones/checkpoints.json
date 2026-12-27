@@ -1,0 +1,132 @@
+{
+  "telemetry": {
+    "started_utc": "ISO 8601 UTC",
+    "finished_utc": "ISO 8601 UTC",
+    "wait_seconds": "sum of monotonic subprocess wall times",
+    "tokens": "regex_word_punct_v1 over combined stage output",
+    "provider_usage": "null when unavailable",
+    "exit_code": "0 success, 124 timeout",
+    "output": "combined stdout/stderr"
+  },
+  "stages": [
+    {
+      "id": "M1",
+      "goal": "Legacy API, strict amounts, stock and reproducible fixtures",
+      "depends_on": [],
+      "minimum_tests": 5,
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "-m",
+          "pytest",
+          "-p",
+          "no:cacheprovider",
+          "--rootdir",
+          "/tests",
+          "-q",
+          "-k",
+          "test_m1_",
+          "/tests/test_outputs.py"
+        ]
+      ]
+    },
+    {
+      "id": "M2",
+      "goal": "Normalized writes, immutable records and atomic replay",
+      "depends_on": [
+        "M1"
+      ],
+      "minimum_tests": 7,
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "-m",
+          "pytest",
+          "-p",
+          "no:cacheprovider",
+          "--rootdir",
+          "/tests",
+          "-q",
+          "-k",
+          "test_m2_",
+          "/tests/test_outputs.py"
+        ]
+      ]
+    },
+    {
+      "id": "M3",
+      "goal": "Cursor recovery, revision fencing and repair",
+      "depends_on": [
+        "M2"
+      ],
+      "minimum_tests": 6,
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "-m",
+          "pytest",
+          "-p",
+          "no:cacheprovider",
+          "--rootdir",
+          "/tests",
+          "-q",
+          "-k",
+          "test_m3_",
+          "/tests/test_outputs.py"
+        ]
+      ]
+    },
+    {
+      "id": "M4",
+      "goal": "Shadow comparison, V2 authority and rollback",
+      "depends_on": [
+        "M3"
+      ],
+      "minimum_tests": 7,
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "-m",
+          "pytest",
+          "-p",
+          "no:cacheprovider",
+          "--rootdir",
+          "/tests",
+          "-q",
+          "-k",
+          "test_m4_",
+          "/tests/test_outputs.py"
+        ]
+      ]
+    },
+    {
+      "id": "M5",
+      "goal": "Concurrent workers, random differential oracle, archive and mutation gate",
+      "depends_on": [
+        "M2", "M3", "M4"
+      ],
+      "minimum_tests": 31,
+      "commands": [
+        [
+          "bash",
+          "/tests/test.sh"
+        ],
+        [
+          "python3",
+          "-B",
+          "/tests/anticheat_audit.py",
+          "--require-all-mounts"
+        ],
+        [
+          "python3",
+          "-B",
+          "/tests/mutation_test.py"
+        ]
+      ]
+    }
+  ]
+}

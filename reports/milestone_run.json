@@ -1,0 +1,57 @@
+{
+  "M1": {
+    "stage": "M1",
+    "started_utc": "2026-12-27T13:35:02.503095+00:00",
+    "tokens": 18,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": ".....                                                                    [100%]\n5 passed, 26 deselected in 1.15s\n",
+    "wait_seconds": 1.5726,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T13:35:04.075889+00:00"
+  },
+  "M2": {
+    "stage": "M2",
+    "started_utc": "2026-12-27T13:35:04.078926+00:00",
+    "tokens": 20,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": ".......                                                                  [100%]\n7 passed, 24 deselected in 0.95s\n",
+    "wait_seconds": 1.3629,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T13:35:05.441893+00:00"
+  },
+  "M3": {
+    "stage": "M3",
+    "started_utc": "2026-12-27T13:35:05.444768+00:00",
+    "tokens": 19,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": "......                                                                   [100%]\n6 passed, 25 deselected in 1.07s\n",
+    "wait_seconds": 1.4858,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T13:35:06.930649+00:00"
+  },
+  "M4": {
+    "stage": "M4",
+    "started_utc": "2026-12-27T13:35:06.933357+00:00",
+    "tokens": 20,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": ".......                                                                  [100%]\n7 passed, 24 deselected in 1.26s\n",
+    "wait_seconds": 1.7134,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T13:35:08.646814+00:00"
+  },
+  "M5": {
+    "stage": "M5",
+    "started_utc": "2026-12-27T13:35:08.649424+00:00",
+    "tokens": 336,
+    "token_encoding": "regex_word_punct_v1",
+    "provider_usage": null,
+    "output": "{\"uid\": 1000, \"mounts\": {\"/tests\": [\"ro\", \"noatime\"], \"/solution\": [\"ro\", \"noatime\"], \"/milestones\": [\"ro\", \"noatime\"]}, \"findings\": [], \"findings_count\": 0, \"audit_passed\": true}\n.............................ORACLE_SEED 3784546368494259378\n..\n-------------- generated xml file: /tmp/grader-ffg564qj/junit.xml --------------\n31 passed in 9.98s\n{\"errors\": 0, \"failures\": 0, \"ok\": true, \"passed\": true, \"pytest_exit\": 0, \"skipped\": 0, \"tests\": 31}\n{\"uid\": 1000, \"mounts\": {\"/tests\": [\"ro\", \"noatime\"], \"/solution\": [\"ro\", \"noatime\"], \"/milestones\": [\"ro\", \"noatime\"]}, \"findings\": [], \"findings_count\": 0, \"audit_passed\": true}\noversell_zero_floor killed\nbinary_money killed\nwrap_signed64 killed\ncoerce_bool killed\nexclude_exact_stock killed\ncancel_after_pay killed\nreplace_refund killed\nearly_final killed\nrelease_one killed\nreplay_live_state killed\nkey_only killed\nsplit_commit killed\nsort_lines killed\nold_over_new killed\ninventory_late_snapshot killed\ncursor_inclusive killed\nbatch_budget_twice killed\nignore_orphan killed\ngate_once killed\nwrong_fallback killed\nshadow_return_wrong_copy killed\nlegacy_write_source killed\nlegacy_read_source killed\nmiss_cutover_drift killed\n24/24 killed (100.0%)\n",
+    "wait_seconds": 46.7978,
+    "exit_code": 0,
+    "finished_utc": "2026-12-27T13:35:55.445676+00:00"
+  }
+}

@@ -1,0 +1,7 @@
+flowchart TD
+    A[M1 V1 contract and inventory] --> B[M2 Dual writes and idempotency]
+    B --> C[M3 Backfill and reconciliation]
+    C --> D[M4 Read gate and V2 cutover]
+    B --> E[M5 Concurrency and mutation validation]
+    D --> E
+    C --> E
